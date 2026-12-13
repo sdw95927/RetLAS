@@ -125,13 +125,13 @@ def blur(image, opt):
 
 def hsv_augmentation(image, hue_shift_limit=(-10, 10), sat_mult_limit=(0.9, 1.1), val_mult_limit=(0.9, 1.1)):
     """
-    对输入的 RGB 图像执行 HSV 增强。输入图像必须是 float 类型，值在 [0, 1] 范围。
+    image: float, [0, 1]
     """
 
-    # 转换到 HSV
+    # RGB to HSV
     hsv = matplotlib.colors.rgb_to_hsv(image)
 
-    # HSV 变化
+    # HSV augmentation
     h_shift = np.random.uniform(hue_shift_limit[0], hue_shift_limit[1]) / 360.0  # OpenCV 是 0-180，matplotlib 是 0-1
     s_mult = np.random.uniform(sat_mult_limit[0], sat_mult_limit[1])
     v_mult = np.random.uniform(val_mult_limit[0], val_mult_limit[1])
@@ -140,7 +140,7 @@ def hsv_augmentation(image, hue_shift_limit=(-10, 10), sat_mult_limit=(0.9, 1.1)
     hsv[..., 1] = np.clip(hsv[..., 1] * s_mult, 0.0, 1.0)
     hsv[..., 2] = np.clip(hsv[..., 2] * v_mult, 0.0, 1.0)
 
-    # 转回 RGB
+    # HSV to RGB
     image_aug = matplotlib.colors.hsv_to_rgb(hsv)
     return image_aug
 
